@@ -2,9 +2,9 @@
 
 A standalone, fully analog water conductivity meter. It shows whether a water sample has low, medium or high conductivity with three LEDs, and an Arduino reads the same signal for numeric measurements.
 
-University project for *Electronics II*, CEUTEC (Tegucigalpa, Honduras), 2026. **First place at the university project fair.**
+University project for *Electronics II*, CEUTEC (Tegucigalpa, Honduras), 2026. 
 
-<!-- Add a photo of the prototype: ![AquaScan prototype](images/prototype.jpg) -->
+
 
 ## My contribution
 
@@ -20,7 +20,7 @@ I planned the initial concept of how the circuit works, and I routed the PCB tog
 
 The board was fabricated on copper-clad phenolic (bakelite) board.
 
-<!-- Add the schematic and the PCB layout images -->
+
 
 ## Calibration
 
@@ -43,5 +43,4 @@ NE555 · LM339 · Arduino · phenolic board
 
 ## Team
 
-<!-- Add teammates' names (with their permission) -->
-Noel David Ayala García
+Andrés Emilio Mejía Raudales, Maicon Padilla, Noel David Ayala García
