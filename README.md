@@ -21,6 +21,7 @@ I planned the initial concept of how the circuit works, and I routed the PCB tog
 The board was fabricated on copper-clad phenolic (bakelite) board.
 
 
+<img width="2160" height="3840" alt="4" src="https://github.com/user-attachments/assets/d5b00533-8855-4ffd-9884-eca8ad323847" />
 
 ## Calibration
 
