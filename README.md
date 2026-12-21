@@ -25,7 +25,8 @@ The board was fabricated on copper-clad phenolic (bakelite) board.
 
 ## Calibration
 
-The electrodes have no known cell constant (K), so the meter cannot be used with a formula. Instead, it was calibrated against **a reference conductivity meter** to build a calibration curve, and the LED thresholds were adjusted using that curve.
+The electrodes have no known cell constant (K), so the meter cannot be used with a formula. Instead, it was calibrated against a reference conductivity meter to build a calibration curve, and the LED thresholds were adjusted using that curve.
+The curve turned out to be non-linear, so a polynomial fit was used instead of a linear equation.
 
 <img width="900" height="1600" alt="3" src="https://github.com/user-attachments/assets/2e5d620a-dd56-4f0e-afee-e912a0ce46b2" />
 
@@ -38,13 +39,16 @@ The electrodes have no known cell constant (K), so the meter cannot be used with
 - Electrode material and cell constant are unknown, so accuracy depends on the empirical calibration
 - Conductivity changes with temperature, and this version does not compensate for it
 - The calibration curve turned out to be non-linear, so conductivity cannot be calculated with a single linear equation.
+- It measures conductivity only. It is a screening tool, not a potability test
 
-## Ideas for a next version (not implemented)
+## Planned for V2 (not implemented yet)
 
-- Electrodes with a known cell constant
-- Temperature measurement and compensation
-- Numeric display instead of relying on the serial readout
-- 
+The goal is to move from a conductivity meter to a more complete water-quality indicator:
+- Temperature sensor (DS18B20) for real-time temperature compensation of the conductivity reading
+- ESP32 with a 16-bit ADS1115 ADC for more precise measurements
+- pH probe to give the reading more fidelity. Together with conductivity it can indicate whether the water is free of certain problems, but it still does not determine whether it is safe to drink
+- 316 stainless steel rod electrodes with different spacings, to compare and determine the cell constant (K)
+
 
 ## Tools
 
