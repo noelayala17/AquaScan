@@ -27,10 +27,17 @@ The board was fabricated on copper-clad phenolic (bakelite) board.
 
 The electrodes have no known cell constant (K), so the meter cannot be used with a formula. Instead, it was calibrated against **a reference conductivity meter** to build a calibration curve, and the LED thresholds were adjusted using that curve.
 
+<img width="900" height="1600" alt="3" src="https://github.com/user-attachments/assets/2e5d620a-dd56-4f0e-afee-e912a0ce46b2" />
+
+
+<img width="900" height="1600" alt="2" src="https://github.com/user-attachments/assets/1d56a49b-6525-4a37-ad66-eb3bd113dfbc" />
+
+
 ## Known limitations
 
 - Electrode material and cell constant are unknown, so accuracy depends on the empirical calibration
 - Conductivity changes with temperature, and this version does not compensate for it
+-
 
 ## Ideas for a next version (not implemented)
 
