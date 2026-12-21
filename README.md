@@ -37,13 +37,14 @@ The electrodes have no known cell constant (K), so the meter cannot be used with
 
 - Electrode material and cell constant are unknown, so accuracy depends on the empirical calibration
 - Conductivity changes with temperature, and this version does not compensate for it
--
+- The calibration curve turned out to be non-linear, so conductivity cannot be calculated with a single linear equation.
 
 ## Ideas for a next version (not implemented)
 
 - Electrodes with a known cell constant
 - Temperature measurement and compensation
 - Numeric display instead of relying on the serial readout
+- 
 
 ## Tools
 
