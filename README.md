@@ -6,9 +6,7 @@ University project for *Electronics II*, CEUTEC (Tegucigalpa, Honduras), 2026.
 
 
 
-## My contribution
 
-I planned the initial concept of how the circuit works, and I routed the PCB together with two teammates.
 
 ## How it works
 
