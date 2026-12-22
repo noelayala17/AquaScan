@@ -57,20 +57,17 @@ Reference voltages used as a starting point: about **4.1 V** for the yellow/gree
 
 ### Schematic
 
-<!-- Replace with your exported images -->
-![Schematic](<img width="940" height="560" alt="image" src="https://github.com/user-attachments/assets/25059b1e-f767-403d-9810-dbcb11846301" />
-)
+
+<img width="940" height="560" alt="image" src="https://github.com/user-attachments/assets/25059b1e-f767-403d-9810-dbcb11846301" />
+
 
 The schematic was designed in **KiCad**. Simulations were done in **Multisim** (each stage on its own) and **Falstad** (idealized version using a 741 instead of the LM339).
 
 ### PCB
 
-![PCB layout](<img width="940" height="631" alt="image" src="https://github.com/user-attachments/assets/0c0bd5d4-868d-4f61-bf75-d0be5db127a1" />
-)
-![Assembled board, copper side](<img width="632" height="1123" alt="image" src="https://github.com/user-attachments/assets/5ea5304d-7baa-4751-88bd-fb1f04640927" />
-)
-![Assembled board, component side](<img width="783" height="1392" alt="image" src="https://github.com/user-attachments/assets/e9cb9652-c30e-403a-9b5b-994ac399f01c" />
-)
+<img width="940" height="631" alt="image" src="https://github.com/user-attachments/assets/0c0bd5d4-868d-4f61-bf75-d0be5db127a1" />
+<img width="632" height="1123" alt="image" src="https://github.com/user-attachments/assets/5ea5304d-7baa-4751-88bd-fb1f04640927" />
+<img width="783" height="1392" alt="image" src="https://github.com/user-attachments/assets/e9cb9652-c30e-403a-9b5b-994ac399f01c" />
 
 The PCB was designed in KiCad, transferred to copper-clad phenolic board with the toner transfer (ironing) method, and the traces were touched up with a marker.
 
