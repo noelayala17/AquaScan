@@ -21,16 +21,36 @@ University project for *Electronics II* (1327), CEUTEC (Tegucigalpa, Honduras), 
 
 ## How it works
 
-1. An **NE555** timer generates a square wave, used as an AC excitation signal so the electrodes are not polarized by direct current.
-2. The signal passes through the water via two **screw electrodes**.
-3. The resulting signal is conditioned and compared in an **LM339** quad comparator against adjustable thresholds. Two potentiometers set the limits between low, medium and high conductivity.
-4. The output lights a **red, yellow or green LED**.
-5. An **Arduino** reads the filtered signal from the measurement node and reports the value.
+Everything in this section is the analog part, and it works without the Arduino.
 
-The board was fabricated on copper-clad phenolic (bakelite) board.
+1. **Oscillator.** An **NE555** in astable mode generates a square wave of about 1 kHz. It acts as an AC excitation signal, so the electrodes are not polarized by direct current.
 
+   `f = 1.44 / ((R1 + 2·R2) · C) = 1.44 / ((1 kΩ + 2·6.8 kΩ) · 100 nF) ≈ 986 Hz`
 
-<img width="2160" height="3840" alt="4" src="https://github.com/user-attachments/assets/d5b00533-8855-4ffd-9884-eca8ad323847" />
+2. **Voltage divider.** The water acts as a variable resistor. Two **screw electrodes** are placed in series with a 10 kΩ resistor, so the voltage at the measurement node changes with the conductivity of the water. More conductive water means lower resistance and a lower node voltage.
+3. **Rectifier and filter.** A **1N5817 Schottky diode** and an RC filter (10 kΩ × 1 µF, cutoff ≈ 15.9 Hz) turn the 1 kHz signal into a stable DC voltage. A 1 MΩ pull-down resistor in parallel with the capacitor discharges it (τ = 1 s), so the reading follows changes in the water.
+4. **Comparators.** An **LM339** quad comparator (two of its four comparators are used) compares the DC voltage against two reference voltages set with 10 kΩ potentiometers.
+5. **LED indicators.**
+   - **Yellow**: very pure water (very low conductivity)
+   - **Red**: high concentration of minerals or contaminants (high conductivity)
+   - **Green**: normal range. The LM339 has only two active outputs, so the green LED is driven by a small AND gate made with two **2N2222A** transistors: green turns on when both the red and yellow LEDs are off.
+
+### Optional digital part (Arduino)
+
+An **Arduino Mega 2560** reads the filtered signal from the measurement node, converts it to voltage and conductivity, shows it on the TFT and sends it over Bluetooth (JDY-23 BLE module) to the mobile app. The analog board is not modified by this: it keeps working the same with or without the Arduino connected.
+
+### Thresholds
+
+The first thresholds were estimated from the geometry of the electrodes and typical resistivities of each type of water. They were only starting points to know where to set the potentiometers, and the final thresholds were adjusted with the calibration curve (see [Calibration](#calibration)).
+
+| Water type | Approx. resistance seen by the circuit | Node voltage | LED |
+|---|---|---|---|
+| Distilled water | > ~490 kΩ | ~4.3 – 4.2 V | Yellow |
+| Bottled water | ~99 kΩ | ~4.2 – 3.9 V | Green |
+| Tap water | ~25 kΩ | ~3.9 – 3.1 V | Green |
+| Sea water / high minerals | < ~2.5 kΩ | < ~3.1 V | Red |
+
+Reference voltages used as a starting point: about **4.1 V** for the yellow/green limit and about **2.8 – 3.06 V** for the green/red limit.
 
 ## Calibration
 
