@@ -1,12 +1,23 @@
-# AquaScan: Analog Water Conductivity Meter
+# AquaScan: Water Conductivity Meter
 
-A standalone, fully analog water conductivity meter. It shows whether a water sample has low, medium or high conductivity with three LEDs, and an Arduino reads the same signal for numeric measurements.
+A low-cost water conductivity meter built around a **fully analog core**. Three LEDs show whether a water sample has very low, normal or high conductivity, with no microcontroller needed. An optional **Arduino Mega** reads the same signal to add a numeric readout (µS/cm), an on-board TFT display and remote access through a Bluetooth mobile app.
 
-University project for *Electronics II*, CEUTEC (Tegucigalpa, Honduras), 2026. 
+University project for *Electronics II* (1327), CEUTEC (Tegucigalpa, Honduras), June 2026.
 
+<img width="2160" height="3840" alt="4" src="https://github.com/user-attachments/assets/d5b00533-8855-4ffd-9884-eca8ad323847" />
 
+## Features
 
-
+- **Fully analog operation**: the NE555 + LM339 board works on its own and lights a yellow, green or red LED. It does not need the Arduino.
+- **Arduino add-on** for the features an analog circuit cannot give:
+  - numeric voltage and conductivity readings (µS/cm)
+  - a 1.54" color TFT display with the status of the sample
+  - remote access over Bluetooth Low Energy
+  - a mobile app with live values and a graph over time
+- AC excitation of the electrodes to avoid polarization and electrolysis
+- Adjustable thresholds with two potentiometers
+- Calibrated empirically against a reference conductivity meter
+- Hand-made PCB on copper-clad phenolic (bakelite) board
 
 ## How it works
 
