@@ -4,7 +4,8 @@ A low-cost water conductivity meter built around a **fully analog core**. Three 
 
 University project for *Electronics II* (1327), CEUTEC (Tegucigalpa, Honduras), June 2026.
 
-<img width="2160" height="3840" alt="4" src="https://github.com/user-attachments/assets/d5b00533-8855-4ffd-9884-eca8ad323847" />
+<img width="940" height="1254" alt="image" src="https://github.com/user-attachments/assets/4647bc5c-275b-45f9-a102-d2ae0713b115" />
+
 
 ## Features
 
@@ -51,6 +52,70 @@ The first thresholds were estimated from the geometry of the electrodes and typi
 | Sea water / high minerals | < ~2.5 kΩ | < ~3.1 V | Red |
 
 Reference voltages used as a starting point: about **4.1 V** for the yellow/green limit and about **2.8 – 3.06 V** for the green/red limit.
+
+## Hardware
+
+### Schematic
+
+<!-- Replace with your exported images -->
+![Schematic](<img width="940" height="560" alt="image" src="https://github.com/user-attachments/assets/25059b1e-f767-403d-9810-dbcb11846301" />
+)
+
+The schematic was designed in **KiCad**. Simulations were done in **Multisim** (each stage on its own) and **Falstad** (idealized version using a 741 instead of the LM339).
+
+### PCB
+
+![PCB layout](<img width="940" height="631" alt="image" src="https://github.com/user-attachments/assets/0c0bd5d4-868d-4f61-bf75-d0be5db127a1" />
+)
+![Assembled board, copper side](<img width="632" height="1123" alt="image" src="https://github.com/user-attachments/assets/5ea5304d-7baa-4751-88bd-fb1f04640927" />
+)
+![Assembled board, component side](<img width="783" height="1392" alt="image" src="https://github.com/user-attachments/assets/e9cb9652-c30e-403a-9b5b-994ac399f01c" />
+)
+
+The PCB was designed in KiCad, transferred to copper-clad phenolic board with the toner transfer (ironing) method, and the traces were touched up with a marker.
+
+### Design changes during assembly
+
+| Change | Why |
+|---|---|
+| 1N4148 replaced by a **1N5817 Schottky** diode | Lower voltage drop, which raises the output voltage and improves the red LED threshold |
+| Pull-down resistor 100 kΩ → **1 MΩ**, capacitor 10 µF → **1 µF** | The 100 kΩ resistor was consuming about 9% of the output voltage |
+| Green LED driven by an **AND gate with two 2N2222A** transistors (10 kΩ on the LM339 outputs) | Only two comparators are used, and two LEDs were turning on at the same time |
+
+Measured effect of these changes on the output voltage:
+
+| Step | Output voltage |
+|---|---|
+| Original circuit | 2.32 V |
+| 1 µF + 1 MΩ | 2.889 V |
+| + Schottky diode | 3.162 V |
+| + electrodes connected | ≈ 4.3 V |
+
+### Bill of materials
+
+| Component | Value | Notes |
+|---|---|---|
+| NE555 timer | – | 1 unit, oscillator |
+| LM339N comparator | – | 1 unit, only two comparators used |
+| Schottky diode | 1N5817 | Rectifier |
+| NPN transistors | 2N2222A | 2 units, AND gate for the green LED |
+| Resistors | 1 kΩ, 6.8 kΩ | Timing network of the NE555 |
+| Resistors | 10 kΩ | Divider, filter and transistor bases |
+| Resistor | 1 MΩ | Pull-down |
+| Resistors | 330 Ω | LED current limiting |
+| Capacitor | 100 nF | NE555 timing |
+| Capacitor | 1 µF | Output filter |
+| Potentiometers | 10 kΩ (×2) | Threshold references |
+| LEDs | red, yellow, green | 1 of each |
+| Electrodes | Screw electrodes (×2) | Material unknown |
+
+Optional digital part: Arduino Mega 2560, 1.54" ST7789 TFT (240×240, SPI) and a JDY-23 BLE module.
+
+### Known issues (errata)
+
+- The **LM339N pinout is reversed in the KiCad schematic**. To make it work without changes, the chip was mounted on the copper side of the board.
+- There was no room to route the ground of reference potentiometer 2, so it is connected to the ground of potentiometer 1 with an **external jumper wire**.
+
 
 ## Calibration
 
